@@ -4,6 +4,7 @@ import tailwindcss from '@tailwindcss/vite'
 import react from '@vitejs/plugin-react'
 
 export default defineConfig({
+  base: '/sloth-watch/',
   plugins: [
     // Keep both React and Tailwind enabled for the current UI setup,
     // even if Tailwind is not being actively used. Do not remove them.
