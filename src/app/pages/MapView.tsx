@@ -22,11 +22,11 @@ export default function MapView() {
   const [filter, setFilter] = useState<string>("all");
 
   const markers: Marker[] = [
-    { id: "1", type: "sighting", lat: 9.93, lng: -84.09, condition: "Healthy", date: "2026-04-06", description: "Adult sloth spotted in tree near main entrance", status: "Validated" },
-    { id: "2", type: "injured", lat: 9.92, lng: -84.10, condition: "Injured", date: "2026-04-05", description: "Young sloth with visible injury on limb", status: "In Progress" },
-    { id: "3", type: "rescue", lat: 9.94, lng: -84.08, condition: "Critical", date: "2026-04-04", description: "Sloth in distress, rescue team dispatched", status: "Rescue In Progress" },
-    { id: "4", type: "sighting", lat: 9.91, lng: -84.11, condition: "Healthy", date: "2026-04-03", description: "Mother with baby spotted resting", status: "Resolved" },
-    { id: "5", type: "injured", lat: 9.95, lng: -84.07, condition: "Injured", date: "2026-04-06", description: "Sloth near road, appears disoriented", status: "Pending" }
+    { id: "1", type: "sighting", lat: 9.93, lng: -84.09, condition: "Sano", date: "2026-04-06", description: "Pérezoso adulto visto en un árbol cerca de la entrada principal", status: "Validado" },
+    { id: "2", type: "injured", lat: 9.92, lng: -84.10, condition: "Herido", date: "2026-04-05", description: "Pérezoso joven con una lesión visible en una extremidad", status: "En progreso" },
+    { id: "3", type: "rescue", lat: 9.94, lng: -84.08, condition: "Crítico", date: "2026-04-04", description: "Pérezoso en peligro; el equipo de rescate ya fue movilizado", status: "Rescate en curso" },
+    { id: "4", type: "sighting", lat: 9.91, lng: -84.11, condition: "Sano", date: "2026-04-03", description: "Madre con cría avistadas descansando", status: "Resuelto" },
+    { id: "5", type: "injured", lat: 9.95, lng: -84.07, condition: "Herido", date: "2026-04-06", description: "Pérezoso cerca de la carretera, parece desorientado", status: "Pendiente" }
   ];
 
   const getMarkerColor = (type: string) => {
@@ -40,10 +40,10 @@ export default function MapView() {
 
   const getStatusVariant = (status: string): "default" | "success" | "warning" | "danger" | "info" => {
     switch (status) {
-      case "Validated": return "success";
-      case "In Progress": return "warning";
-      case "Rescue In Progress": return "danger";
-      case "Resolved": return "success";
+      case "Validado": return "success";
+      case "En progreso": return "warning";
+      case "Rescate en curso": return "danger";
+      case "Resuelto": return "success";
       default: return "info";
     }
   };
@@ -58,7 +58,7 @@ export default function MapView() {
             <Search className="w-5 h-5 text-muted-foreground" />
             <input
               type="text"
-              placeholder="Search location..."
+              placeholder="Buscar ubicación..."
               className="flex-1 bg-transparent outline-none"
             />
           </div>
@@ -116,35 +116,19 @@ export default function MapView() {
 
       <div className="lg:w-1/3 bg-background border-l border-border overflow-y-auto">
         <div className="p-6 border-b border-border bg-card sticky top-0 z-10">
-          <h2 className="text-2xl font-bold mb-4">Recent Reports</h2>
+          <h2 className="text-2xl font-bold mb-4">Reportes recientes</h2>
           <div className="flex gap-2 flex-wrap">
-            <Button
-              size="sm"
-              variant={filter === "all" ? "primary" : "outline"}
-              onClick={() => setFilter("all")}
-            >
-              All
+            <Button size="sm" variant={filter === "all" ? "primary" : "outline"} onClick={() => setFilter("all")}>
+              Todos
             </Button>
-            <Button
-              size="sm"
-              variant={filter === "sighting" ? "primary" : "outline"}
-              onClick={() => setFilter("sighting")}
-            >
-              Sightings
+            <Button size="sm" variant={filter === "sighting" ? "primary" : "outline"} onClick={() => setFilter("sighting")}>
+              Avistamientos
             </Button>
-            <Button
-              size="sm"
-              variant={filter === "injured" ? "primary" : "outline"}
-              onClick={() => setFilter("injured")}
-            >
-              Injured
+            <Button size="sm" variant={filter === "injured" ? "primary" : "outline"} onClick={() => setFilter("injured")}>
+              Heridos
             </Button>
-            <Button
-              size="sm"
-              variant={filter === "rescue" ? "primary" : "outline"}
-              onClick={() => setFilter("rescue")}
-            >
-              Rescues
+            <Button size="sm" variant={filter === "rescue" ? "primary" : "outline"} onClick={() => setFilter("rescue")}>
+              Rescates
             </Button>
           </div>
         </div>
@@ -153,27 +137,19 @@ export default function MapView() {
           {filteredMarkers.length === 0 ? (
             <div className="text-center py-12">
               <div className="text-6xl mb-4">🦥</div>
-              <p className="text-muted-foreground">No reports match your filter</p>
+              <p className="text-muted-foreground">No hay reportes que coincidan con el filtro</p>
             </div>
           ) : (
             filteredMarkers.map((marker) => (
-              <motion.div
-                key={marker.id}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
-              >
-                <Card
-                  hover
-                  className="p-4 cursor-pointer"
-                  onClick={() => setSelectedMarker(marker)}
-                >
+              <motion.div key={marker.id} initial={{ opacity: 0, x: 20 }} animate={{ opacity: 1, x: 0 }}>
+                <Card hover className="p-4 cursor-pointer" onClick={() => setSelectedMarker(marker)}>
                   <div className="flex items-start gap-3">
                     <div className={`w-10 h-10 ${getMarkerColor(marker.type)} rounded-xl flex items-center justify-center text-white flex-shrink-0`}>
                       <MapPin className="w-5 h-5" />
                     </div>
                     <div className="flex-1 min-w-0">
                       <div className="flex items-start justify-between gap-2 mb-1">
-                        <h3 className="font-medium truncate">{marker.condition} Sloth</h3>
+                        <h3 className="font-medium truncate">Pérezoso {marker.condition.toLowerCase()}</h3>
                         <Badge variant={getStatusVariant(marker.status)} className="flex-shrink-0 text-xs">
                           {marker.status}
                         </Badge>
@@ -189,12 +165,7 @@ export default function MapView() {
         </div>
       </div>
 
-      <Modal
-        isOpen={selectedMarker !== null}
-        onClose={() => setSelectedMarker(null)}
-        title="Sloth Report Details"
-        size="md"
-      >
+      <Modal isOpen={selectedMarker !== null} onClose={() => setSelectedMarker(null)} title="Detalle del reporte" size="md">
         {selectedMarker && (
           <div className="space-y-4">
             <div className="flex items-center gap-3">
@@ -202,7 +173,7 @@ export default function MapView() {
                 🦥
               </div>
               <div>
-                <h3 className="text-xl font-bold">{selectedMarker.condition} Sloth</h3>
+                <h3 className="text-xl font-bold">Pérezoso {selectedMarker.condition.toLowerCase()}</h3>
                 <Badge variant={getStatusVariant(selectedMarker.status)} className="mt-1">
                   {selectedMarker.status}
                 </Badge>
@@ -211,30 +182,30 @@ export default function MapView() {
 
             <div className="space-y-3">
               <div>
-                <label className="text-sm text-muted-foreground">Description</label>
+                <label className="text-sm text-muted-foreground">Descripción</label>
                 <p className="mt-1">{selectedMarker.description}</p>
               </div>
 
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="text-sm text-muted-foreground">Date Reported</label>
+                  <label className="text-sm text-muted-foreground">Fecha del reporte</label>
                   <p className="mt-1">{selectedMarker.date}</p>
                 </div>
                 <div>
-                  <label className="text-sm text-muted-foreground">Type</label>
+                  <label className="text-sm text-muted-foreground">Tipo</label>
                   <p className="mt-1 capitalize">{selectedMarker.type}</p>
                 </div>
               </div>
 
               <div>
-                <label className="text-sm text-muted-foreground">Coordinates</label>
+                <label className="text-sm text-muted-foreground">Coordenadas</label>
                 <p className="mt-1 font-mono text-sm">{selectedMarker.lat}, {selectedMarker.lng}</p>
               </div>
             </div>
 
             <div className="flex gap-2 pt-4">
-              <Button className="flex-1">View Full Details</Button>
-              <Button variant="outline" className="flex-1">Share</Button>
+              <Button className="flex-1">Ver detalle completo</Button>
+              <Button variant="outline" className="flex-1">Compartir</Button>
             </div>
           </div>
         )}

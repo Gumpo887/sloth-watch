@@ -18,11 +18,11 @@ export default function Dashboard() {
   const [filter, setFilter] = useState<string>("all");
 
   const reports: Report[] = [
-    { id: "1", location: "Manuel Antonio Park", condition: "Healthy", status: "validated", date: "2026-04-06", description: "Adult sloth spotted in tree near main entrance" },
-    { id: "2", location: "Tortuguero Beach", condition: "Injured", status: "in_progress", date: "2026-04-05", description: "Young sloth with visible injury on limb" },
-    { id: "3", location: "Monteverde Reserve", condition: "Critical", status: "resolved", date: "2026-04-04", description: "Sloth rescued successfully, recovering at center" },
-    { id: "4", location: "Cahuita National Park", condition: "Healthy", status: "validated", date: "2026-04-03", description: "Mother with baby spotted resting" },
-    { id: "5", location: "Puerto Viejo", condition: "Injured", status: "pending", date: "2026-04-02", description: "Sloth near road, appears disoriented" }
+    { id: "1", location: "Parque Manuel Antonio", condition: "Sano", status: "validated", date: "2026-04-06", description: "Pérezoso adulto visto en un árbol cerca de la entrada principal" },
+    { id: "2", location: "Playa Tortuguero", condition: "Herido", status: "in_progress", date: "2026-04-05", description: "Pérezoso joven con una lesión visible en una extremidad" },
+    { id: "3", location: "Reserva Monteverde", condition: "Crítico", status: "resolved", date: "2026-04-04", description: "Pérezoso rescatado con éxito; se recupera en el centro" },
+    { id: "4", location: "Parque Nacional Cahuita", condition: "Sano", status: "validated", date: "2026-04-03", description: "Madre con cría vistas descansando" },
+    { id: "5", location: "Puerto Viejo", condition: "Herido", status: "pending", date: "2026-04-02", description: "Pérezoso cerca de la carretera, parece desorientado" }
   ];
 
   const getStatusIcon = (status: string) => {
@@ -43,25 +43,30 @@ export default function Dashboard() {
     }
   };
 
+  const getStatusLabel = (status: Report["status"]) => {
+    switch (status) {
+      case "pending": return "Pendiente";
+      case "validated": return "Validado";
+      case "in_progress": return "En progreso";
+      case "resolved": return "Resuelto";
+    }
+  };
+
   const filteredReports = filter === "all" ? reports : reports.filter(r => r.status === filter);
 
   const stats = [
-    { label: "Total Reports", value: reports.length, icon: TrendingUp, color: "primary" },
-    { label: "Pending", value: reports.filter(r => r.status === "pending").length, icon: Clock, color: "warning" },
-    { label: "In Progress", value: reports.filter(r => r.status === "in_progress").length, icon: AlertTriangle, color: "warning" },
-    { label: "Resolved", value: reports.filter(r => r.status === "resolved").length, icon: CheckCircle2, color: "success" }
+    { label: "Total de reportes", value: reports.length, icon: TrendingUp, color: "primary" },
+    { label: "Pendientes", value: reports.filter(r => r.status === "pending").length, icon: Clock, color: "warning" },
+    { label: "En progreso", value: reports.filter(r => r.status === "in_progress").length, icon: AlertTriangle, color: "warning" },
+    { label: "Resueltos", value: reports.filter(r => r.status === "resolved").length, icon: CheckCircle2, color: "success" }
   ];
 
   return (
     <div className="min-h-screen bg-gradient-to-b from-background to-accent/20 py-8 px-4">
       <div className="max-w-7xl mx-auto">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          className="mb-8"
-        >
-          <h1 className="text-4xl font-bold mb-2">My Dashboard</h1>
-          <p className="text-muted-foreground">Track your reports and their progress</p>
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} className="mb-8">
+          <h1 className="text-4xl font-bold mb-2">Mi panel</h1>
+          <p className="text-muted-foreground">Sigue tus reportes y su evolución</p>
         </motion.div>
 
         <motion.div
@@ -73,12 +78,7 @@ export default function Dashboard() {
           {stats.map((stat, index) => {
             const Icon = stat.icon;
             return (
-              <motion.div
-                key={stat.label}
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ delay: 0.2 + index * 0.05 }}
-              >
+              <motion.div key={stat.label} initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 + index * 0.05 }}>
                 <Card className="p-6">
                   <Icon className={`w-8 h-8 mb-3 text-${stat.color}`} />
                   <div className="text-3xl font-bold mb-1">{stat.value}</div>
@@ -91,55 +91,26 @@ export default function Dashboard() {
 
         <Card className="p-6">
           <div className="flex items-center justify-between mb-6">
-            <h2 className="text-2xl font-bold">Your Reports</h2>
+            <h2 className="text-2xl font-bold">Tus reportes</h2>
             <div className="flex gap-2">
-              <Button
-                size="sm"
-                variant={filter === "all" ? "primary" : "outline"}
-                onClick={() => setFilter("all")}
-              >
-                All
-              </Button>
-              <Button
-                size="sm"
-                variant={filter === "pending" ? "primary" : "outline"}
-                onClick={() => setFilter("pending")}
-              >
-                Pending
-              </Button>
-              <Button
-                size="sm"
-                variant={filter === "in_progress" ? "primary" : "outline"}
-                onClick={() => setFilter("in_progress")}
-              >
-                In Progress
-              </Button>
-              <Button
-                size="sm"
-                variant={filter === "resolved" ? "primary" : "outline"}
-                onClick={() => setFilter("resolved")}
-              >
-                Resolved
-              </Button>
+              <Button size="sm" variant={filter === "all" ? "primary" : "outline"} onClick={() => setFilter("all")}>Todos</Button>
+              <Button size="sm" variant={filter === "pending" ? "primary" : "outline"} onClick={() => setFilter("pending")}>Pendientes</Button>
+              <Button size="sm" variant={filter === "in_progress" ? "primary" : "outline"} onClick={() => setFilter("in_progress")}>En progreso</Button>
+              <Button size="sm" variant={filter === "resolved" ? "primary" : "outline"} onClick={() => setFilter("resolved")}>Resueltos</Button>
             </div>
           </div>
 
           {filteredReports.length === 0 ? (
             <div className="text-center py-12">
               <div className="text-6xl mb-4">🦥</div>
-              <h3 className="text-xl font-medium mb-2">No Reports Found</h3>
-              <p className="text-muted-foreground mb-6">No reports match your current filter</p>
-              <Button onClick={() => setFilter("all")}>View All Reports</Button>
+              <h3 className="text-xl font-medium mb-2">No se han encontrado reportes</h3>
+              <p className="text-muted-foreground mb-6">No hay reportes que coincidan con el filtro actual</p>
+              <Button onClick={() => setFilter("all")}>Ver todos los reportes</Button>
             </div>
           ) : (
             <div className="space-y-3">
               {filteredReports.map((report, index) => (
-                <motion.div
-                  key={report.id}
-                  initial={{ opacity: 0, x: -20 }}
-                  animate={{ opacity: 1, x: 0 }}
-                  transition={{ delay: index * 0.05 }}
-                >
+                <motion.div key={report.id} initial={{ opacity: 0, x: -20 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: index * 0.05 }}>
                   <Card hover className="p-5">
                     <div className="flex items-start gap-4">
                       <div className="flex-shrink-0">
@@ -152,7 +123,7 @@ export default function Dashboard() {
                             <p className="text-sm text-muted-foreground line-clamp-2">{report.description}</p>
                           </div>
                           <Badge variant={getStatusVariant(report.status)} className="flex-shrink-0 capitalize">
-                            {report.status.replace("_", " ")}
+                            {getStatusLabel(report.status)}
                           </Badge>
                         </div>
                         <div className="flex items-center gap-4 text-sm text-muted-foreground">
@@ -161,7 +132,7 @@ export default function Dashboard() {
                           <span>📅 {report.date}</span>
                         </div>
                       </div>
-                      <Button variant="outline" size="sm">View Details</Button>
+                      <Button variant="outline" size="sm">Ver detalle</Button>
                     </div>
                   </Card>
                 </motion.div>

@@ -1,7 +1,7 @@
 
-  ## Running the code
+  ## Ejecutar el proyecto
 
-  Run `npm i` to install the dependencies.
+  Ejecuta `npm i` para instalar las dependencias.
 
-  Run `npm run dev` to start the development server.
+  Ejecuta `npm run dev` para iniciar el servidor de desarrollo.
   

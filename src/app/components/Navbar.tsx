@@ -8,9 +8,9 @@ export function Navbar() {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
 
   const navItems = [
-    { name: "Map", path: "/map", icon: MapPin },
-    { name: "Dashboard", path: "/dashboard", icon: LayoutDashboard },
-    { name: "Admin", path: "/admin", icon: Shield }
+    { name: "Mapa", path: "/map", icon: MapPin },
+    { name: "Panel", path: "/dashboard", icon: LayoutDashboard },
+    { name: "Administración", path: "/admin", icon: Shield }
   ];
 
   const isActive = (path: string) => location.pathname === path;
@@ -23,7 +23,7 @@ export function Navbar() {
             <div className="w-10 h-10 bg-primary rounded-xl flex items-center justify-center group-hover:scale-105 transition-transform">
               <span className="text-2xl">🦥</span>
             </div>
-            <span className="text-xl font-semibold text-foreground">SlothWatch</span>
+            <span className="text-xl font-semibold text-foreground">VigíaPerezoso</span>
           </Link>
 
           <div className="hidden md:flex items-center gap-1">

@@ -6,26 +6,26 @@ import { Card } from "../components/Card";
 
 export default function LandingPage() {
   const stats = [
-    { label: "Sloths Rescued", value: "342", icon: Heart },
-    { label: "Active Volunteers", value: "1,284", icon: Users },
-    { label: "Sightings Reported", value: "2,156", icon: MapPin },
-    { label: "Success Rate", value: "94%", icon: TrendingUp }
+    { label: "Perezosos rescatados", value: "342", icon: Heart },
+    { label: "Voluntarios activos", value: "1,284", icon: Users },
+    { label: "Avistamientos reportados", value: "2,156", icon: MapPin },
+    { label: "Tasa de éxito", value: "94%", icon: TrendingUp }
   ];
 
   const features = [
     {
-      title: "Report Sightings",
-      description: "Spotted a sloth? Report it instantly with location and photos to help our rescue teams.",
+      title: "Reportar avistamientos",
+      description: "¿Has visto un perezoso? Repórtalo al instante con ubicación y fotos para ayudar a nuestros equipos de rescate.",
       icon: "📍"
     },
     {
-      title: "Track Rescues",
-      description: "Follow the progress of your reports and see how your contribution helps wildlife conservation.",
+      title: "Seguir rescates",
+      description: "Sigue el progreso de tus reportes y descubre cómo tu contribución ayuda a la conservación de la fauna.",
       icon: "🔍"
     },
     {
-      title: "Join the Community",
-      description: "Connect with volunteers and rescue centers dedicated to protecting sloths in their natural habitat.",
+      title: "Unirse a la comunidad",
+      description: "Conecta con voluntarios y centros de rescate dedicados a proteger a los perezosos en su hábitat natural.",
       icon: "🤝"
     }
   ];
@@ -47,21 +47,21 @@ export default function LandingPage() {
             🦥
           </motion.div>
           <h1 className="text-5xl sm:text-6xl font-bold mb-6 text-foreground">
-            Help Save Our Sloths
+            Ayuda a salvar a nuestros perezosos
           </h1>
           <p className="text-xl text-muted-foreground max-w-2xl mx-auto mb-10">
-            Join thousands of volunteers and rescue centers working together to protect and rescue sloths across the region.
+            Únete a miles de voluntarios y centros de rescate que trabajan juntos para proteger y rescatar perezosos en toda la región.
           </p>
           <div className="flex flex-col sm:flex-row gap-4 justify-center">
             <Link to="/report">
               <Button size="lg" className="w-full sm:w-auto">
                 <MapPin className="w-5 h-5" />
-                Report a Sighting
+                Reportar avistamiento
               </Button>
             </Link>
             <Link to="/map">
               <Button size="lg" variant="outline" className="w-full sm:w-auto">
-                Explore Map
+                Explorar mapa
                 <ArrowRight className="w-5 h-5" />
               </Button>
             </Link>
@@ -99,7 +99,7 @@ export default function LandingPage() {
           transition={{ delay: 0.8 }}
           className="mb-20"
         >
-          <h2 className="text-3xl font-bold text-center mb-12">How It Works</h2>
+          <h2 className="text-3xl font-bold text-center mb-12">Cómo funciona</h2>
           <div className="grid md:grid-cols-3 gap-8">
             {features.map((feature, index) => (
               <motion.div
@@ -125,13 +125,13 @@ export default function LandingPage() {
           className="pb-20"
         >
           <Card className="p-12 text-center bg-gradient-to-r from-primary/5 via-primary/10 to-primary/5 border-primary/20">
-            <h2 className="text-3xl font-bold mb-4">Ready to Make a Difference?</h2>
+            <h2 className="text-3xl font-bold mb-4">¿Listo para marcar la diferencia?</h2>
             <p className="text-lg text-muted-foreground mb-8 max-w-2xl mx-auto">
-              Every report helps us respond faster and save more lives. Join our community of dedicated volunteers today.
+              Cada reporte nos ayuda a responder más rápido y a salvar más vidas. Únete hoy a nuestra comunidad de voluntariado.
             </p>
             <Link to="/report">
               <Button size="lg">
-                Get Started
+                Empezar
                 <ArrowRight className="w-5 h-5" />
               </Button>
             </Link>
